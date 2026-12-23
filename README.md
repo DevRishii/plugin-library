@@ -14,7 +14,7 @@ a host.
 | Package | Version | What it does | Surface |
 | --- | --- | --- | --- |
 | [`idea-board`](plugins/idea-board) | 1.4.0 | Ideas, dreams, and nightmares in one dockable board; runs the Dreamer, generates build packets, and tracks doctor defects | Floating overlay + sidebar footer + `/dream`, `/dreamer` |
-| [`turn-cost`](plugins/turn-cost) | 1.3.1 | Estimated session API cost, priced per token bucket with a refreshable per-model breakdown | Composer statistics row |
+| [`turn-cost`](plugins/turn-cost) | 2.0.0 | Per-request, tier-aware estimated session API cost with a refreshable model and token-bucket breakdown | Composer statistics row |
 | [`session-diff`](plugins/session-diff) | 1.0.0 | Deterministic session receipt: files with before/after SHA-256, commands with exit codes, per-turn cost, open threads; snapshots and restore | Right-sidebar Receipt tab + `receipt` tool + `dsh-receipt` CLI |
 | [`fleet-preset`](plugins/fleet-preset) | 1.0.0 | Fleet mode: orchestration-first persona, five-step loop, tiered model routing, the fleet playbook skill | Agent/mode picker |
 | [`fleet-view`](plugins/fleet-view) | 1.0.0 | Live subagent tree with status, duration, tokens, model, and estimated swarm cost | Right-sidebar Fleet tab |
@@ -59,8 +59,10 @@ for the schemas, caps, rubric, and schedule.
   failing lines, models and per-turn cost, and open threads — and keeps
   content-addressed pre-write snapshots for a single-file restore.
 
-Both screens share a price table today (kept in sync by hand). Extracting one
-shared rates module is the obvious first cross-package refactor; see
+`turn-cost` now carries the refreshed full provider catalog, per-request
+long-context tiers, and DeepSeek 1214 aliases. `session-diff` still keeps its
+own smaller copied rate table (its DeepSeek rows agree); extracting one shared
+rates module is the obvious next cross-package refactor; see
 [`docs/porting.md`](docs/porting.md).
 
 ## Orchestration and agents
