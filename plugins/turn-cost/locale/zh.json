@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "会话费用",
-    "description": "在输入框统计栏中，按整段会话的 token 用量与 DeepSeek、Gemini、Claude、OpenAI 的公开价格显示可刷新的 token 与分项费用明细。"
+    "description": "在输入框统计栏中按请求逐笔估算会话 API 费用，按模型与 token 分项展示，支持长上下文阶梯价格、DeepSeek 高峰/非高峰价格、模型明细与摘要复制。"
   }
 }

@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Session cost",
-    "description": "Shows an estimated session API cost in the composer statistics row, with a refreshable token and per-bucket cost breakdown priced from published DeepSeek, Gemini, Claude, and OpenAI rates."
+    "description": "Shows an estimated session API cost in the composer statistics row, itemized per request by model and token bucket, with long-context tiers, DeepSeek peak pricing, a model breakdown, and summary copy."
   }
 }

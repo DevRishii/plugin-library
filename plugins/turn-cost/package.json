@@ -1,9 +1,9 @@
 {
   "name": "@local/turn-cost",
-  "version": "1.3.1",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Shows an estimated session API cost in the composer statistics row, with a refreshable breakdown priced from published DeepSeek, Gemini, Claude, and OpenAI rates.",
+  "description": "Shows an estimated session API cost in the composer statistics row, with per-request, tier-aware pricing and a refreshable model and token-bucket breakdown.",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
@@ -11,6 +11,12 @@
     "./icon": "./icon.svg"
   },
   "files": ["index.js", "client.js", "cordis.patch.yml", "locale/*.json", "icon.svg", "README.md"],
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
+  },
+  "scripts": {
+    "test": "node --test test/pricing.test.mjs"
+  },
   "dsh": {
     "bundle": { "patch": "./cordis.patch.yml" },
     "client": {
